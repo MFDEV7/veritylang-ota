@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "rulesVersion": "1.12.0",
-  "updatedAt": "2026-12-13T21:30:00+03:00",
-  "notes": "VerityLang Android Pro v1.12.0 — Evrensel Global Mod (her uygulamada çalışma), Özel AutoDS Tarayıcı & WebView Desteği (ticaret/fiyat/SKU/ASIN gürültü filtresi, güvenli form modu), Ayarlar ve yüzen çubuktan tek tık uygulama bazlı devre dışı bırakma.",
+  "rulesVersion": "1.12.1",
+  "updatedAt": "2026-12-13T23:35:00+03:00",
+  "notes": "VerityLang Android Pro v1.12.1 — Otomatik bankacılık/kripto/e-Devlet gizlilik kalkanı, domain bazlı tarayıcı devre dışı bırakma, AutoDS & Global Mod yoğun sayfa koruması, tek tık güvenli form modu ve OTA kural motoru entegrasyonu.",
   "knownMessageIds": [
     "message_text",
     "caption",
@@ -38,15 +38,19 @@
     "org.mozilla.firefox",
     "com.opera.browser",
     "com.opera.gx",
+    "com.opera.mini.native",
     "com.vivaldi.browser",
     "com.kiwibrowser.browser",
-    "com.duckduckgo.mobile.android"
+    "com.duckduckgo.mobile.android",
+    "com.yandex.browser"
   ],
   "autoDsHosts": [
     "autods.com",
     "app.autods.com",
     "platform.autods.com",
-    "www.autods.com"
+    "www.autods.com",
+    "help.autods.com",
+    "blog.autods.com"
   ],
   "excludedGlobalPackages": [
     "com.android.systemui",
@@ -71,13 +75,47 @@
     "com.agilebits.onepassword",
     "com.lastpass.lpandroid",
     "com.dashlane",
-    "keepass2android.keepass2android"
+    "keepass2android.keepass2android",
+    "com.authy.authy",
+    "com.beemdevelopment.aegis",
+    "proton.android.pass",
+    "com.nordpass.android.app.password.manager",
+    "com.samsung.android.spay",
+    "com.samsung.android.samsungpass",
+    "com.garanti.cepsubesi",
+    "com.pozitron.iscep",
+    "com.ziraat.ziraatmobil",
+    "com.akbank.android.apps.akbank_direkt",
+    "com.ykb.android",
+    "com.finansbank.mobile.cepsube",
+    "com.finansbank.enpara",
+    "com.vakifbank.mobile",
+    "com.tmobtech.halkbank",
+    "com.intertech.mobilemoneytransfer.activity",
+    "com.kuveytturk.mobil",
+    "com.teb",
+    "com.ingbanktr.ingmobil",
+    "com.mobillium.papara",
+    "com.akode.tosla",
+    "com.paypal.android.p2pmobile",
+    "com.revolut.revolut",
+    "com.transferwise.android",
+    "com.binance.dev",
+    "com.coinbase.android",
+    "io.metamask",
+    "com.wallet.crypto.trustapp",
+    "com.btcturk",
+    "com.paribu.app",
+    "tr.gov.turkiye.edevlet.kapisi",
+    "tr.gov.saglik.enabiz"
   ],
   "extraChromeIdTokens": [
     "url_bar",
     "location_bar_edit_text",
     "mozac_browser_toolbar_url_view",
-    "omnibox"
+    "omnibar",
+    "omnibox",
+    "url_field"
   ],
   "extraNoiseExact": [],
   "extraNoisePatterns": [],

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'veritylang-shell-v1.12.0';
+const CACHE_NAME = 'veritylang-shell-v1.12.1';
 const STATIC_SHELL_ASSETS = ['./manifest.webmanifest', './icon-192.png', './icon-512.png'];
 const BYPASS_HOSTS = [
   'github.com',
@@ -16,6 +16,12 @@ function isBypassHost(hostname) {
   const host = (hostname || '').toLowerCase();
   return BYPASS_HOSTS.some((h) => host === h || host.endsWith('.' + h));
 }
+
+self.addEventListener('message', (event) => {
+  if (event && event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
+});
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -71,6 +77,16 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+async function fallbackFromCache(req) {
+  const cached = await caches.match(req, { ignoreSearch: true });
+  if (cached) return cached;
+  if (req.mode === 'navigate') {
+    const shell = await caches.match('./index.html', { ignoreSearch: true });
+    if (shell) return shell;
+  }
+  return null;
+}
+
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
@@ -104,22 +120,23 @@ self.addEventListener('fetch', (event) => {
 
   event.respondWith(
     fetch(req)
-      .then((res) => {
+      .then(async (res) => {
         if (res && res.status === 200 && res.type === 'basic') {
           const copy = res.clone();
           event.waitUntil(
             caches.open(CACHE_NAME).then((cache) => cache.put(req, copy)).catch(() => {})
           );
+          return res;
+        }
+        if (!res || res.status >= 500) {
+          const fallback = await fallbackFromCache(req);
+          if (fallback) return fallback;
         }
         return res;
       })
       .catch(async () => {
-        const cached = await caches.match(req);
-        if (cached) return cached;
-        if (req.mode === 'navigate') {
-          const shell = await caches.match('./index.html');
-          if (shell) return shell;
-        }
+        const fallback = await fallbackFromCache(req);
+        if (fallback) return fallback;
         return new Response('Offline', { status: 503, statusText: 'Service Unavailable' });
       })
   );

@@ -1,11 +1,11 @@
 {
-  "otaVersion": "1.12.0",
-  "releasedAt": "2026-12-13T21:00:00+03:00",
+  "otaVersion": "1.12.1",
+  "releasedAt": "2026-12-13T23:30:00+03:00",
   "channel": "stable",
   "otaChannel": "github",
   "updateManifestUrl": "https://github.com/MFDEV7/veritylang-ota/releases/latest/download/update-manifest.json",
   "fallbackManifestUrl": "https://mfdev7.github.io/veritylang-ota/ota/update-manifest.json",
-  "notes": "v1.12.0: Evrensel Global Mod (tüm web siteleri ve uygulamalar), AutoDS özel entegrasyonu (panel, sipariş/ürün tabloları, destek & alıcı mesajları, SKU/fiyat koruması) ve Ayarlar + yüzer çubuktan tek tıkla global/site/uygulama bazlı destek açma-kapatma eklendi.",
+  "notes": "v1.12.1: Tahribatsız TextNode Global/AutoDS çevirisi, COMMERCE_NOISE_RE /i düzeltmesi, modal/MUI v5-v6 öncelikli tarama, iframe & Shadow DOM desteği, odak-kapılı yazma şeridi, yüksek kontrastlı sürüklenebilir kontrol çubuğu ve bankacılık/OTA güvenlik sertleştirmesi.",
   "supportedPlatforms": [
     "universal",
     "autods",
@@ -28,7 +28,23 @@
       "chrome.google.com",
       "vault.bitwarden.com",
       "my.1password.com",
-      "lastpass.com"
+      "lastpass.com",
+      "paypal.com",
+      "stripe.com",
+      "accounts.google.com",
+      "login.microsoftonline.com",
+      "appleid.apple.com",
+      "garantibbva.com.tr",
+      "isbank.com.tr",
+      "ziraatbank.com.tr",
+      "akbank.com",
+      "yapikredi.com.tr",
+      "qnb.com.tr",
+      "enpara.com",
+      "papara.com",
+      "turkiye.gov.tr",
+      "binance.com",
+      "coinbase.com"
     ]
   },
   "platformRules": {
@@ -52,12 +68,12 @@
         ".intercom-block-paragraph"
       ],
       "uiSelectors": [
-        "main h1, main h2, main h3, main h4, main h5, main h6",
-        "main p, main li, main td, main th, main label, main blockquote",
-        "[role=\"dialog\"] h1, [role=\"dialog\"] h2, [role=\"dialog\"] h3, [role=\"dialog\"] p, [role=\"dialog\"] label, [role=\"dialog\"] li, [role=\"dialog\"] td, [role=\"dialog\"] th",
+        "[role=\"dialog\"] h1, [role=\"dialog\"] h2, [role=\"dialog\"] h3, [role=\"dialog\"] h4, [role=\"dialog\"] p, [role=\"dialog\"] label, [role=\"dialog\"] li, [role=\"dialog\"] button, [role=\"dialog\"] a, [role=\"dialog\"] span, [role=\"dialog\"] th, [role=\"dialog\"] td",
         "[role=\"alert\"], [role=\"tooltip\"], [role=\"tab\"], [role=\"menuitem\"]",
         "aside a, aside span, nav a, nav span",
-        ".MuiTypography-root, .MuiButton-label, .MuiTab-wrapper, .MuiTableCell-root, .MuiFormLabel-root, .MuiAlert-message, .MuiChip-label, .MuiMenuItem-root, .MuiListItemText-primary, .MuiListItemText-secondary"
+        ".MuiButton-root, .MuiTab-root, .MuiTypography-root, .MuiFormLabel-root, .MuiAlert-message, .MuiChip-label, .MuiMenuItem-root, .MuiListItemText-primary, .MuiListItemText-secondary",
+        "main h1, main h2, main h3, main h4, main h5, main h6, main button, main a, main label",
+        "main p, main li, main blockquote, main th, [role=\"columnheader\"], .MuiTableCell-root, [role=\"gridcell\"], main td, main span"
       ],
       "outgoingClosest": "[class*=\"outgoing\" i], [class*=\"sent\" i][class*=\"message\" i], [class*=\"seller\" i][class*=\"message\" i], [data-sender=\"me\"]",
       "headerSelectors": [],
@@ -68,18 +84,17 @@
         "[role=\"dialog\"] textarea",
         "main textarea",
         "textarea",
-        "[contenteditable=\"true\"]",
-        "[role=\"textbox\"][contenteditable=\"true\"]",
+        "[contenteditable]:not([contenteditable=\"false\"])",
+        "[role=\"textbox\"][contenteditable]:not([contenteditable=\"false\"])",
         "main input[type=\"text\"]",
         "[role=\"dialog\"] input[type=\"text\"]"
       ],
       "sendButtonSelectors": [
-        "[class*=\"message\" i] button[type=\"submit\"]",
-        "[class*=\"chat\" i] button[type=\"submit\"]",
-        "[class*=\"reply\" i] button[type=\"submit\"]",
-        "button[aria-label*=\"Send\" i]:not([aria-label*=\"voice\" i]):not([aria-label*=\"file\" i])",
-        "button[aria-label*=\"Reply\" i]",
-        "button[aria-label*=\"Gönder\" i]:not([aria-label*=\"sesli\" i]):not([aria-label*=\"dosya\" i])"
+        "[class*=\"message\" i] button[type=\"submit\"]:not([aria-label*=\"cancel\" i]):not([aria-label*=\"close\" i])",
+        "[class*=\"chat\" i] button[type=\"submit\"]:not([aria-label*=\"cancel\" i]):not([aria-label*=\"close\" i])",
+        "[class*=\"reply\" i] button[type=\"submit\"]:not([aria-label*=\"cancel\" i]):not([aria-label*=\"close\" i])",
+        "button[aria-label*=\"Send\" i]:not([aria-label*=\"voice\" i]):not([aria-label*=\"file\" i]):not([aria-label*=\"cancel\" i]):not([aria-label*=\"close\" i]):not([aria-label*=\"template\" i])",
+        "button[aria-label*=\"Gönder\" i]:not([aria-label*=\"sesli\" i]):not([aria-label*=\"dosya\" i]):not([aria-label*=\"iptal\" i]):not([aria-label*=\"kapat\" i]):not([aria-label*=\"şablon\" i])"
       ]
     },
     "whatsapp": {

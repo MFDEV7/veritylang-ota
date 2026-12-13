@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "VerityLang v1.10.1 — Anlık Yerinde Çeviri",
+  "name": "VerityLang v1.12.1 — Anlık Yerinde Çeviri",
   "short_name": "VerityLang",
-  "description": "WhatsApp, WeChat (Weixin), Telegram, Discord ve 166 dünya dili için ücretsiz, sınırsız, anlık yerinde çeviri stüdyosu.",
+  "description": "Evrensel Global Mod, AutoDS, WhatsApp, WeChat, Telegram, Discord ve 166 dünya dili için ücretsiz, anlık yerinde çeviri stüdyosu (Windows, Chrome, Android, macOS, iOS).",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
