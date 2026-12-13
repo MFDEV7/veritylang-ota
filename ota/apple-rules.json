@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "rulesVersion": "1.12.0",
+  "updatedAt": "2026-12-13T21:00:00+03:00",
+  "notes": "VerityLang Apple (macOS + iOS) Kurulumsuz Canlı Kural Motoru v1.12.0 — Evrensel Global Mod, Özel AutoDS Desteği (autods.com), Uygulama/Site Bazlı Hızlı Kapatma, Nötr Kart Paletleri ve Ticaret/SKU/ASIN Gürültü Filtreleri.",
+  "engineOrder": [
+    "gtx",
+    "at",
+    "clients5",
+    "mymemory"
+  ],
+  "defaultAiModels": {
+    "gemini": "gemini-2.5-flash",
+    "openai": "gpt-4o-mini",
+    "deepseek": "deepseek-chat"
+  },
+  "extraNoiseExact": [],
+  "extraNoisePatterns": [],
+  "extraTurkishWords": [],
+  "extraUnreliableShortLatinLangs": [],
+  "supportedMacBundleIds": [
+    "net.whatsapp.WhatsApp",
+    "WhatsApp",
+    "com.tencent.xinWeChat",
+    "ru.keepcoder.Telegram",
+    "org.telegram.desktop",
+    "com.hnc.Discord",
+    "com.tinyspeck.slackmacgap",
+    "com.microsoft.teams2",
+    "com.microsoft.teams",
+    "com.apple.MobileSMS",
+    "com.apple.mail",
+    "com.microsoft.Outlook",
+    "com.emclient.mail.client",
+    "com.facebook.archon",
+    "org.whispersystems.signal-desktop",
+    "jp.naver.line.mac",
+    "com.viber.osx"
+  ],
+  "excludedMacBundleIds": [
+    "com.apple.finder",
+    "com.apple.dock",
+    "com.apple.Spotlight",
+    "com.apple.loginwindow",
+    "com.apple.SecurityAgent",
+    "com.apple.systempreferences",
+    "com.apple.SystemPreferences",
+    "com.apple.keychainaccess",
+    "com.apple.Terminal",
+    "com.googlecode.iterm2",
+    "com.agilebits.onepassword7",
+    "com.1password.1password",
+    "com.bitwarden.desktop",
+    "com.lastpass.LastPass",
+    "com.apple.Passwords",
+    "com.apple.screencaptureui",
+    "com.apple.controlcenter",
+    "com.apple.notificationcenterui"
+  ],
+  "supportedWebHosts": [
+    "web.whatsapp.com",
+    "web.telegram.org",
+    "mail.google.com",
+    "outlook.live.com",
+    "outlook.office.com",
+    "discord.com",
+    "app.slack.com",
+    "autods.com",
+    "app.autods.com",
+    "platform.autods.com",
+    "www.autods.com"
+  ],
+  "autoDsHostSuffixes": [
+    "autods.com"
+  ],
+  "autoDsSelectors": [
+    "main",
+    "[role='main']",
+    "[role='dialog']",
+    "table th",
+    "table td",
+    "h1",
+    "h2",
+    "h3",
+    "h4",
+    "p",
+    "label",
+    "button",
+    "nav a",
+    "[class*='product']",
+    "[class*='order']",
+    "[class*='title']",
+    "[class*='description']",
+    "[class*='alert']",
+    "[class*='modal']",
+    "[class*='drawer']",
+    "[class*='card']",
+    "[class*='status']",
+    "[data-testid]"
+  ],
+  "bubblePalettes": {
+    "net.whatsapp.WhatsApp": {
+      "darkInBg": "#202C33", "darkInTxt": "#E9EDEF",
+      "darkOutBg": "#005C4B", "darkOutTxt": "#E9EDEF",
+      "lightInBg": "#FFFFFF", "lightInTxt": "#111B21",
+      "lightOutBg": "#D9FDD3", "lightOutTxt": "#111B21"
+    },
+    "com.tencent.xinWeChat": {
+      "darkInBg": "#2C2C2C", "darkInTxt": "#E5E5E5",
+      "darkOutBg": "#3EB575", "darkOutTxt": "#111827",
+      "lightInBg": "#FFFFFF", "lightInTxt": "#191919",
+      "lightOutBg": "#95EC69", "lightOutTxt": "#191919"
+    },
+    "ru.keepcoder.Telegram": {
+      "darkInBg": "#182533", "darkInTxt": "#F5F5F5",
+      "darkOutBg": "#2B5278", "darkOutTxt": "#F5F5F5",
+      "lightInBg": "#FFFFFF", "lightInTxt": "#111827",
+      "lightOutBg": "#EEFFDE", "lightOutTxt": "#111827"
+    },
+    "com.apple.MobileSMS": {
+      "darkInBg": "#262629", "darkInTxt": "#FFFFFF",
+      "darkOutBg": "#0A84FF", "darkOutTxt": "#FFFFFF",
+      "lightInBg": "#E9E9EB", "lightInTxt": "#000000",
+      "lightOutBg": "#007AFF", "lightOutTxt": "#FFFFFF"
+    },
+    "com.hnc.Discord": {
+      "darkInBg": "#313338", "darkInTxt": "#DBDEE1",
+      "darkOutBg": "#313338", "darkOutTxt": "#DBDEE1",
+      "lightInBg": "#FFFFFF", "lightInTxt": "#313338",
+      "lightOutBg": "#FFFFFF", "lightOutTxt": "#313338"
+    },
+    "com.tinyspeck.slackmacgap": {
+      "darkInBg": "#1A1D21", "darkInTxt": "#D1D2D3",
+      "darkOutBg": "#1A1D21", "darkOutTxt": "#D1D2D3",
+      "lightInBg": "#FFFFFF", "lightInTxt": "#1D1C1D",
+      "lightOutBg": "#FFFFFF", "lightOutTxt": "#1D1C1D"
+    },
+    "autods": {
+      "darkInBg": "#141B29", "darkInTxt": "#F1F5F9",
+      "darkOutBg": "#141B29", "darkOutTxt": "#F1F5F9",
+      "lightInBg": "#F8FAFC", "lightInTxt": "#0F172A",
+      "lightOutBg": "#F8FAFC", "lightOutTxt": "#0F172A"
+    },
+    "universal": {
+      "darkInBg": "#161B26", "darkInTxt": "#F1F5F9",
+      "darkOutBg": "#161B26", "darkOutTxt": "#F1F5F9",
+      "lightInBg": "#F8FAFC", "lightInTxt": "#0F172A",
+      "lightOutBg": "#F8FAFC", "lightOutTxt": "#0F172A"
+    }
+  }
+}

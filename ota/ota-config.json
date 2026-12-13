@@ -1,12 +1,14 @@
 {
-  "otaVersion": "1.10.1",
-  "releasedAt": "2026-11-27T17:28:33+03:00",
+  "otaVersion": "1.12.0",
+  "releasedAt": "2026-12-13T21:00:00+03:00",
   "channel": "stable",
   "otaChannel": "github",
   "updateManifestUrl": "https://github.com/MFDEV7/veritylang-ota/releases/latest/download/update-manifest.json",
   "fallbackManifestUrl": "https://mfdev7.github.io/veritylang-ota/ota/update-manifest.json",
-  "notes": "v1.10.1: Eski Android sürümlerinde (Android 8–13 / MIUI / OneUI / ColorOS / EMUI) alt yazma kutusunun 200ms aralıkla sürekli gel-git titremesi ve WhatsApp/Instagram arka plandan komple kapatıldığında ekranda kalan kaplamalar kesin olarak düzeltildi (odak/katman öncelikli pencere çözümleyici, API 26–29 getRealMetrics fiziksel ekran ölçümü, 320ms klavye geçiş tamponu, 26/26 test).",
+  "notes": "v1.12.0: Evrensel Global Mod (tüm web siteleri ve uygulamalar), AutoDS özel entegrasyonu (panel, sipariş/ürün tabloları, destek & alıcı mesajları, SKU/fiyat koruması) ve Ayarlar + yüzer çubuktan tek tıkla global/site/uygulama bazlı destek açma-kapatma eklendi.",
   "supportedPlatforms": [
+    "universal",
+    "autods",
     "emclient",
     "whatsapp",
     "wechat",
@@ -17,7 +19,69 @@
     "teams",
     "messenger"
   ],
+  "globalDefaults": {
+    "defaultEnabled": true,
+    "autoDsEnabled": true,
+    "autoDsTranslateUi": true,
+    "excludedHosts": [
+      "chromewebstore.google.com",
+      "chrome.google.com",
+      "vault.bitwarden.com",
+      "my.1password.com",
+      "lastpass.com"
+    ]
+  },
   "platformRules": {
+    "autods": {
+      "hosts": [
+        "autods.com",
+        "www.autods.com",
+        "app.autods.com",
+        "platform.autods.com",
+        "help.autods.com",
+        "blog.autods.com"
+      ],
+      "messageSelectors": [
+        "[class*=\"message\" i] [class*=\"text\" i]",
+        "[class*=\"message\" i] [class*=\"body\" i]",
+        "[class*=\"message\" i] [class*=\"content\" i]",
+        "[class*=\"chat\" i] [class*=\"message\" i] p",
+        "[class*=\"conversation\" i] [class*=\"message\" i]",
+        "[data-testid*=\"message\" i]",
+        ".intercom-comment-body p",
+        ".intercom-block-paragraph"
+      ],
+      "uiSelectors": [
+        "main h1, main h2, main h3, main h4, main h5, main h6",
+        "main p, main li, main td, main th, main label, main blockquote",
+        "[role=\"dialog\"] h1, [role=\"dialog\"] h2, [role=\"dialog\"] h3, [role=\"dialog\"] p, [role=\"dialog\"] label, [role=\"dialog\"] li, [role=\"dialog\"] td, [role=\"dialog\"] th",
+        "[role=\"alert\"], [role=\"tooltip\"], [role=\"tab\"], [role=\"menuitem\"]",
+        "aside a, aside span, nav a, nav span",
+        ".MuiTypography-root, .MuiButton-label, .MuiTab-wrapper, .MuiTableCell-root, .MuiFormLabel-root, .MuiAlert-message, .MuiChip-label, .MuiMenuItem-root, .MuiListItemText-primary, .MuiListItemText-secondary"
+      ],
+      "outgoingClosest": "[class*=\"outgoing\" i], [class*=\"sent\" i][class*=\"message\" i], [class*=\"seller\" i][class*=\"message\" i], [data-sender=\"me\"]",
+      "headerSelectors": [],
+      "inputSelectors": [
+        "[class*=\"message\" i] textarea",
+        "[class*=\"chat\" i] textarea",
+        "[class*=\"reply\" i] textarea",
+        "[role=\"dialog\"] textarea",
+        "main textarea",
+        "textarea",
+        "[contenteditable=\"true\"]",
+        "[role=\"textbox\"][contenteditable=\"true\"]",
+        "main input[type=\"text\"]",
+        "[role=\"dialog\"] input[type=\"text\"]"
+      ],
+      "sendButtonSelectors": [
+        "[class*=\"message\" i] button[type=\"submit\"]",
+        "[class*=\"chat\" i] button[type=\"submit\"]",
+        "[class*=\"reply\" i] button[type=\"submit\"]",
+        "button[aria-label*=\"Send\" i]:not([aria-label*=\"voice\" i]):not([aria-label*=\"file\" i])",
+        "button[aria-label*=\"Reply\" i]",
+        "button[aria-label*=\"Gönder\" i]:not([aria-label*=\"sesli\" i]):not([aria-label*=\"dosya\" i])"
+      ]
+    },
     "whatsapp": {
       "hosts": ["web.whatsapp.com"],
       "messageSelectors": [

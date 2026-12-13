@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "rulesVersion": "1.10.1",
-  "updatedAt": "2026-11-27T17:28:33+03:00",
-  "notes": "Kurulumsuz Canlı Kural Motoru v1.10.0 — WhatsApp, WeChat (MMNeat7extView), Instagram, Telegram, Messenger, Signal, Discord ve Slack kuralları ile doğal balon renkleri ve akıllı gürültü filtreleri.",
+  "rulesVersion": "1.12.0",
+  "updatedAt": "2026-12-13T21:30:00+03:00",
+  "notes": "VerityLang Android Pro v1.12.0 — Evrensel Global Mod (her uygulamada çalışma), Özel AutoDS Tarayıcı & WebView Desteği (ticaret/fiyat/SKU/ASIN gürültü filtresi, güvenli form modu), Ayarlar ve yüzen çubuktan tek tık uygulama bazlı devre dışı bırakma.",
   "knownMessageIds": [
     "message_text",
     "caption",
@@ -27,7 +27,58 @@
     "MMNeat7extView",
     "NeatTextView"
   ],
-  "extraChromeIdTokens": [],
+  "browserPackages": [
+    "com.android.chrome",
+    "com.chrome.beta",
+    "com.chrome.dev",
+    "com.chrome.canary",
+    "com.brave.browser",
+    "com.microsoft.emmx",
+    "com.sec.android.app.sbrowser",
+    "org.mozilla.firefox",
+    "com.opera.browser",
+    "com.opera.gx",
+    "com.vivaldi.browser",
+    "com.kiwibrowser.browser",
+    "com.duckduckgo.mobile.android"
+  ],
+  "autoDsHosts": [
+    "autods.com",
+    "app.autods.com",
+    "platform.autods.com",
+    "www.autods.com"
+  ],
+  "excludedGlobalPackages": [
+    "com.android.systemui",
+    "com.android.settings",
+    "com.android.launcher",
+    "com.android.launcher3",
+    "com.google.android.apps.nexuslauncher",
+    "com.sec.android.app.launcher",
+    "com.miui.home",
+    "com.huawei.android.launcher",
+    "com.oppo.launcher",
+    "com.oneplus.launcher",
+    "com.google.android.inputmethod.latin",
+    "com.samsung.android.honeyboard",
+    "com.touchtype.swiftkey",
+    "com.android.packageinstaller",
+    "com.google.android.packageinstaller",
+    "com.android.permissioncontroller",
+    "com.google.android.permissioncontroller",
+    "com.android.vending",
+    "com.x8bit.bitwarden",
+    "com.agilebits.onepassword",
+    "com.lastpass.lpandroid",
+    "com.dashlane",
+    "keepass2android.keepass2android"
+  ],
+  "extraChromeIdTokens": [
+    "url_bar",
+    "location_bar_edit_text",
+    "mozac_browser_toolbar_url_view",
+    "omnibox"
+  ],
   "extraNoiseExact": [],
   "extraNoisePatterns": [],
   "extraTurkishWords": [],
@@ -134,6 +185,26 @@
       "lightInTxt": "#1D1C1D",
       "lightOutBg": "#FFFFFF",
       "lightOutTxt": "#1D1C1D"
+    },
+    "autods": {
+      "darkInBg": "#141A24",
+      "darkInTxt": "#E8EEF7",
+      "darkOutBg": "#141A24",
+      "darkOutTxt": "#E8EEF7",
+      "lightInBg": "#FFFFFF",
+      "lightInTxt": "#0F172A",
+      "lightOutBg": "#FFFFFF",
+      "lightOutTxt": "#0F172A"
+    },
+    "universal": {
+      "darkInBg": "#161B22",
+      "darkInTxt": "#E6EDF3",
+      "darkOutBg": "#161B22",
+      "darkOutTxt": "#E6EDF3",
+      "lightInBg": "#FFFFFF",
+      "lightInTxt": "#111827",
+      "lightOutBg": "#FFFFFF",
+      "lightOutTxt": "#111827"
     }
   }
 }

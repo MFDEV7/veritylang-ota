@@ -1,4 +1,4 @@
-const CACHE_NAME = 'veritylang-shell-v1.10.1';
+const CACHE_NAME = 'veritylang-shell-v1.12.0';
 const STATIC_SHELL_ASSETS = ['./manifest.webmanifest', './icon-192.png', './icon-512.png'];
 const BYPASS_HOSTS = [
   'github.com',
@@ -90,10 +90,14 @@ self.addEventListener('fetch', (event) => {
     lowerPath.endsWith('/ota-config.json') ||
     lowerPath.endsWith('/update-manifest.json') ||
     lowerPath.endsWith('/ota-rules.json') ||
+    lowerPath.endsWith('/android-rules.json') ||
+    lowerPath.endsWith('/apple-rules.json') ||
     lowerPath.includes('/ota/') ||
     lowerPath.endsWith('.exe') ||
     lowerPath.endsWith('.zip') ||
-    lowerPath.endsWith('.apk')
+    lowerPath.endsWith('.apk') ||
+    lowerPath.endsWith('.dmg') ||
+    lowerPath.endsWith('.ipa')
   ) {
     return;
   }
